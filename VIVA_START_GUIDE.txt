@@ -1,0 +1,174 @@
+================================================================
+     CIVICTRACK - VIVA DAY STEP-BY-STEP START GUIDE
+================================================================
+
+Project Folder: C:\Users\User\Downloads\civictrack
+
+----------------------------------------------------------------
+PART 1: VIVA DAWASE PROJECT EKA START KARANA WIDHIYA
+----------------------------------------------------------------
+
+EASY OPTION (One-Click Shortcut):
+  - Folder eke thiyena "START_CIVICTRACK.bat" file eka double-click karanna!
+  - Eken XAMPP MySQL, Apache (phpMyAdmin), CivicTrack server okkoma auto
+    start wela browser eke http://localhost:3000 auto open wenawa.
+  - Open wena black window eka CLOSE KARANNA EPA (minimized thiyanna).
+
+MANUAL OPTION (Athin run karanawa nam):
+
+Step 1: XAMPP Control Panel open karanna
+  - Start Menu eken "XAMPP Control Panel" open karanna.
+  - "MySQL" issaraha thiyena [Start] button eka click karanna.
+    -> Kola pata (GREEN) wenakam inna. (Database eka!)
+  - "Apache" issaraha thiyena [Start] button eka click karanna.
+    -> Kola pata (GREEN) wenakam inna. (phpMyAdmin pennanna oni!)
+
+Step 2: Project folder eka open karanna
+  - File Explorer eken me folder ekata yanna:
+    C:\Users\User\Downloads\civictrack
+
+Step 3: PowerShell open karanna (me folder eka athule)
+  - Folder eke uda address bar eka click karanna.
+  - "powershell" kiyala type karala Enter karanna.
+
+Step 4: Server eka start karanna
+  - Open una PowerShell window eke me command eka gahala Enter karanna:
+
+    npm run dev
+
+  - Thappara 3-5 kin me msg eka enawa:
+    CivicTrack server listening on http://0.0.0.0:3000
+
+  - WADAGATH: Me PowerShell window eka CLOSE KARANNA EPA!
+    Viva eka iwara wenakam minimized karala thiyanna.
+
+Step 5: Browser eka open karala links walata yanna
+  (Palleha Part 2 eke links copy karala browser eke paste karanna.)
+
+Step 6: Viva eka iwara unama stop karana widhiya
+  - PowerShell window eke Ctrl + C press karala close karanna.
+  - XAMPP Control Panel eke MySQL saha Apache [Stop] karanna.
+
+
+----------------------------------------------------------------
+PART 2: LINKS (Browser eke open karanna)
+----------------------------------------------------------------
+
+1. CivicTrack Website (Main App):
+   http://localhost:3000
+
+2. XAMPP phpMyAdmin (All Databases):
+   http://localhost/phpmyadmin
+
+3. CivicTrack Database Tables (Direct Link):
+   http://localhost/phpmyadmin/index.php?route=/database/structure&db=civictrack
+
+
+----------------------------------------------------------------
+PART 3: DEMO ACCOUNTS (Viva ekata kalin hadala thiyaganna!)
+----------------------------------------------------------------
+
+WADAGATH:
+- "Google Sign-In" button eka use KARANNA EPA (locally wada karanne na).
+- Hamathissema "Email & Password" form eken Register / Login wenna.
+- Database eka aluth nam, ISSELLAMA register wena account eka
+  automatically ADMIN role eka gannawa!
+
+Example Accounts (Oya haduwama oyage aththa password liyaganna):
+
+1. Admin Account (First Register):
+   Email    : admin@civictrack.lk
+   Password : ____________________
+
+2. Officer Account (Admin Dashboard -> Users walin hadanna):
+   Email    : officer@civictrack.lk
+   Password : ____________________
+
+3. Citizen / Resident Account (Logout wela normal Register karanna):
+   Email    : user@civictrack.lk
+   Password : ____________________
+
+
+----------------------------------------------------------------
+PART 4: LECTURERSLATA PENNANNA HONDA DEMO FLOW EKA
+----------------------------------------------------------------
+
+1. Home Page & Public Track Page pennanna (http://localhost:3000).
+   - Live statistics, categories, saha recent issues penawa.
+
+2. Citizen account eken login wela:
+   - "Report Issue" gihin aluth issue ekak submit karanna (photo ekak ekka).
+   - Labena Reference No eka (e.g. CT-2026-123456) copy karanna.
+
+3. Admin account eken login wela:
+   - Dashboard / Charts / Reports filter pennanna.
+   - Ara report eka Officer kenekta Assign karanna.
+
+4. Officer account eken login wela:
+   - Assign una report eka open karanna.
+   - Status eka "In Progress" hari "Resolved" hari maru karala
+     remarks / reply ekak yawanna.
+
+5. Track Page ekata gihin Reference No eka gahala balanna:
+   - Live status timeline saha officer replies penawa.
+
+6. phpMyAdmin (http://localhost/phpmyadmin) open karala
+   "civictrack" database eke live tables pennanna:
+   - users
+   - categories
+   - reports
+   - report_assignments
+   - status_history
+   - report_replies
+   - contact_messages
+
+
+----------------------------------------------------------------
+PART 5: PRASHNAYAK AWOTH (Quick Fixes)
+----------------------------------------------------------------
+
+1. "http://localhost:3000" open wenne nathnam:
+   - PowerShell window eke "npm run dev" run wenawada balanna.
+   - Browser eke Ctrl + F5 (hard refresh) press karanna.
+
+2. Database connection error ekak awoth:
+   - XAMPP Control Panel eke "MySQL" GREEN (running) da balanna.
+   - Nathnam [Start] click karanna.
+
+3. "EADDRINUSE" / port 3000 already in use kiyala awoth:
+   - Server eka already run wenawa. Kelinma http://localhost:3000 yanna.
+
+4. "phpMyAdmin" open wenne nathnam:
+   - XAMPP Control Panel eke "Apache" GREEN (running) da balanna.
+
+5. Hadissiye hari database tables / categories aye hadanna ona unoth:
+   - PowerShell eke run karanna:
+     npm run db:push
+     npm run db:seed
+
+6. Package missing error ekak awoth (internet thiyena welawaka):
+   - PowerShell eke run karanna:
+     npm install
+
+
+----------------------------------------------------------------
+PART 6: VIVA Q&A SHORT NOTES (Lecturersla ahanna puluwan dewal)
+----------------------------------------------------------------
+
+- Frontend  : React 19, TypeScript, Vite, Tailwind CSS, Recharts
+- Backend   : Node.js, Express.js (server.ts)
+- Database  : MySQL / MariaDB (XAMPP) + Drizzle ORM (mysql2)
+- Auth      : Email/Password (scrypt password hashing + HMAC-SHA256
+              signed session tokens)
+- Roles     : 3 roles - user (citizen), officer, admin (RBAC)
+- Security  :
+    * Passwords hashed using Node crypto scrypt + random salt
+    * Parameterized queries via Drizzle ORM (SQL injection protection)
+    * Image upload validation (JPEG/PNG/WebP magic-byte check, max 2MB)
+    * Role-based authorization middleware (requireAuth, requireRole)
+- Languages : Multi-language UI support (src/lib/i18n.tsx)
+- Tables    : 7 normalized relational tables with foreign keys & indexes
+
+================================================================
+                    ALL THE BEST FOR YOUR VIVA!
+================================================================

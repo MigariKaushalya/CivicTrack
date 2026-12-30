@@ -1,0 +1,6 @@
+{
+  "name": "CivicTrack",
+  "description": "Public Issue Reporting & Tracking System connecting residents with local authorities through verified case tracking, role-based dashboards, and municipal analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
