@@ -16,7 +16,7 @@ This project contains everything you need to run the application locally and exp
 
 🌐 **Live Demo:** [Visit CivicTrack](https://civic-track-tan.vercel.app/)
 
-📂 **GitHub Repository:** [View Source Code](YOUR_GITHUB_REPOSITORY_LINK)
+📂 **GitHub Repository:** [View Source Code](https://github.com/MigariKaushalya/CivicTrack)
 
 ## ⚙️ Run Locally
 
